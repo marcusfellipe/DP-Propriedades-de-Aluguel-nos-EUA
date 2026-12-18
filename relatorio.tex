@@ -1,0 +1,1297 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  brazilian,
+  11pt,
+  a4paper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+% Ajustes de LaTeX usados pelo Quarto na geração do PDF
+\usepackage{booktabs}
+\usepackage{float}
+\floatplacement{table}{H}
+\floatplacement{figure}{H}
+\usepackage{setspace}
+\setstretch{1.15}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small Custo operacional e endividamento de imóveis de aluguel}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\thepage}}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Índice}
+\else
+  \newcommand\contentsname{Índice}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{Lista de Figuras}
+\else
+  \newcommand\listfigurename{Lista de Figuras}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{Lista de Tabelas}
+\else
+  \newcommand\listtablename{Lista de Tabelas}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figura}
+\else
+  \newcommand\figurename{Figura}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Tabela}
+\else
+  \newcommand\tablename{Tabela}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listagem}
+\newcommand*\listoflistings{\listof{codelisting}{Lista de Listagens}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdflang={pt-BR},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\author{}
+\date{}
+\begin{document}
+
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\LARGE\bfseries Custo operacional e endividamento\\[0.3em] de imóveis de aluguel nos Estados Unidos\par}
+\vspace{1cm}
+{\large Que perfis de imóvel custam mais para operar por unidade\\ e se é possível prever quais têm hipoteca\par}
+\vspace{2.5cm}
+{\large\textbf{Cliente:} Agência de Habitação (órgão público responsável\\ pelo Programa de Apoio ao Aluguel Acessível)\par}
+\vspace{1cm}
+{\large\textbf{Consultoria:} Data Processing -- Properties in USA\par}
+\vspace{1cm}
+{\large\textbf{Integrantes:}\\ Ana Karoline de Alcântara \\ Leticia Pusso da Silva \\ Marcus Fellipe Santos Silva\par}
+\vfill
+{\large Introdução à Ciência de Dados\\ 21 de dezembro de 2026\par}
+\end{titlepage}
+
+\section*{Sumário executivo}\label{sumuxe1rio-executivo}
+\addcontentsline{toc}{section}{Sumário executivo}
+
+\textbf{Pergunta.} A Agência quer saber que tipo de imóvel de aluguel
+tem custo operacional mais alto por unidade, para calibrar o valor de
+referência do Programa de Apoio ao Aluguel Acessível, e se dá para
+apontar de antemão quais imóveis têm hipoteca, para direcionar uma linha
+de refinanciamento sem visitar todos.
+
+\textbf{O que os dados mostram.}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Imóveis administrados pelo próprio dono gastam, em média, 25\% a menos
+  por unidade do que os administrados por empresa, comparando imóveis
+  parecidos nos demais aspectos (entre 15\% e 34\% a menos).
+\item
+  Imóveis com espaço comercial gastam 34\% a mais por unidade (entre
+  11\% e 62\% a mais), e quem tem outras propriedades gasta 13\% a
+  menos.
+\item
+  O padrão do imóvel pesa mais que o tamanho: quando o valor de mercado
+  por unidade dobra, a despesa por unidade é 12\% maior; já o número de
+  unidades não mostra relação clara com o custo por unidade.
+\item
+  Cerca de 38\% dos imóveis de aluguel do país têm hipoteca (entre 32\%
+  e 43\%). A chance cresce com o porte e é menor quando o dono tem
+  outras propriedades.
+\item
+  Com as características disponíveis, não conseguimos separar bem quem
+  tem e quem não tem hipoteca. A triagem pelo modelo economiza muito
+  pouco em relação a visitar todos.
+\end{enumerate}
+
+\textbf{Quanto confiar.} As diferenças entre perfis são estáveis e
+servem para comparar grupos de imóveis. Para um imóvel isolado, a
+previsão é fraca: em 74\% dos casos testados a despesa real ficou entre
+a metade e o dobro do valor previsto.
+
+\textbf{Recomendações.} Diferenciar o valor de referência pela forma de
+gestão, pela presença de espaço comercial e pelo padrão do imóvel, e não
+pelo número de unidades. Não usar o modelo de hipoteca para triagem; a
+pergunta sobre dívida deve entrar no cadastro do programa. Exigir a
+despesa operacional no cadastro, porque ela falta em 61\% dos imóveis da
+pesquisa.
+
+\newpage
+
+\section{O problema do cliente}\label{o-problema-do-cliente}
+
+A Agência de Habitação administra o Programa de Apoio ao Aluguel
+Acessível, que repassa aos proprietários um valor por unidade para
+cobrir parte da despesa operacional (manutenção, seguro, administração,
+serviços) em troca de aluguel abaixo do mercado. Hoje o valor é o mesmo
+para qualquer imóvel. A Agência suspeita que isso paga demais a alguns
+proprietários e de menos a outros e quer decidir se vale criar faixas de
+referência por tipo de imóvel.
+
+Há uma segunda decisão. A Agência estuda abrir uma linha de
+refinanciamento para imóveis com hipoteca, já que a alta dos juros
+pressiona quem tem dívida. Visitar todos os imóveis para descobrir quem
+tem hipoteca é caro, e a pergunta é se dá para pré-selecionar os
+candidatos a partir de características simples do imóvel.
+
+O relatório responde a três perguntas:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Que características do imóvel estão associadas a uma despesa
+  operacional por unidade mais alta, e de quanto é a diferença?
+\item
+  Que características estão associadas a ter hipoteca, e um modelo
+  consegue apontar esses imóveis com erro aceitável para a Agência?
+\item
+  Quanto a Agência pode confiar nessas respostas?
+\end{enumerate}
+
+As duas perguntas são respondidas pelos dois modelos do Check-in \#3,
+com os mesmos oito preditores. Trocamos apenas a resposta do modelo
+linear, de receita total para despesa operacional por unidade. A
+pergunta do cliente é sobre custo, e a receita total era explicada quase
+só pelo tamanho do imóvel; a seção 5 e o Apêndice C mostram essa
+comparação.
+
+\section{Os dados}\label{os-dados}
+
+Usamos os microdados públicos da \emph{Rental Housing Finance Survey}
+(RHFS) de 2024 (U.S. Census Bureau e U.S. Department of Housing and
+Urban Development 2025), pesquisa feita pelo U.S. Census Bureau para o
+Departamento de Habitação dos EUA. A população-alvo são todas as
+propriedades de aluguel residencial do país por volta de 2023, e as
+perguntas financeiras se referem ao ano-calendário de 2023 (U.S. Census
+Bureau 2025b). Cada linha da base é uma \textbf{propriedade}: um ou mais
+prédios pertencentes ao mesmo dono. A base tem 4.425 propriedades e 410
+variáveis, sem propriedades repetidas (4.425 identificadores CONTROLPUF
+distintos). Ela vem num único arquivo, distribuído em CSV e em SAS com o
+mesmo conteúdo. Além das respostas ao questionário, o arquivo traz 128
+variáveis de controle de edição (prefixo J), que indicam valores
+imputados pelo Census, e 102 colunas de peso: WEIGHT e as réplicas
+REPWGT0 a REPWGT100. As fontes consultadas foram o próprio arquivo, o
+dicionário de variáveis (U.S. Census Bureau 2025a) e a metodologia da
+pesquisa (U.S. Census Bureau 2025b).
+
+A amostra foi tirada da \emph{American Housing Survey} de 2021 e
+estratificada pelo número de unidades do prédio. Habitação pública,
+moradias coletivas e imóveis construídos depois de 2020 ficam de fora, e
+a taxa de resposta foi de 41,5\% (U.S. Census Bureau 2025b). Como os
+imóveis grandes foram sorteados com probabilidade muito maior, cada
+propriedade tem um peso amostral que indica quantas propriedades da
+população ela representa. A Tabela~\ref{tbl-variaveis} lista as
+variáveis usadas; o dicionário completo está no Apêndice A.
+
+No Check-in \#1 o grupo destacou cinco variáveis. A despesa operacional
+(OPEX\_R), dividida pelo número de unidades, virou a resposta do modelo
+linear, e a existência de hipoteca (DEBT, em que 1 = sim, conforme o
+dicionário) é a resposta da logística. O número de unidades
+(NUMUNITS\_R) mede o porte e entra como preditor, e o valor de mercado
+entra na forma de valor por unidade (MRKTVALPU\_R), como no Check-in
+\#3. A receita de aluguel (TOTCOLL) foi a resposta do Check-in \#3 e
+saiu dos modelos: o dicionário mostra que ela é arredondada em múltiplos
+de US\$ 25 mil, 100 mil ou 1 milhão, conforme a faixa, o que explica o
+``piso'' de US\$ 25 mil encontrado naquele relatório.
+
+\begin{table}
+
+\caption{\label{tbl-variaveis}Variáveis usadas nos modelos (as mesmas do
+Check-in \#3, exceto a resposta linear).}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{7.2cm}p{4.3cm}l}
+\toprule
+Variável & Código RHFS & Papel\\
+\midrule
+Despesa operacional anual por unidade (US\$, em log) & OPEX\_R / NUMUNITS\_R & Resposta (linear)\\
+Tem hipoteca ou dívida semelhante & DEBT & Resposta (logística)\\
+Número de unidades (em log) & NUMUNITS\_R & Preditor\\
+Valor de mercado por unidade (US\$, em log) & MRKTVALPU\_R & Preditor\\
+Quem faz a gestão do dia a dia & MNGMNT & Preditor\\
+Dono tem outras propriedades & OWNOTHPROP & Preditor\\
+Anuncia vagas & ADVERTISE & Preditor\\
+Tem espaço comercial & COMMSPACE & Preditor\\
+Eletricidade incluída no aluguel & IELEC & Preditor\\
+Estrato original da amostra (faixa de unidades) & SAMPSTRATA & Preditor\\
+Peso amostral e 100 pesos replicados & WEIGHT, REPWGT1--100 & Estimativas populacionais\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\section{Preparação e qualidade dos
+dados}\label{preparauxe7uxe3o-e-qualidade-dos-dados}
+
+A Tabela~\ref{tbl-fluxo} mostra o caminho da base bruta até as bases de
+modelagem. Os códigos -9 (não informado) e -8 (não se aplica) do
+dicionário viraram valores ausentes. Não imputamos nada: a base de
+modelagem é a mesma do Check-in \#3, com as propriedades que têm os oito
+preditores preenchidos.
+
+\begin{table}
+
+\caption{\label{tbl-fluxo}Da base bruta às bases de modelagem.}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{6.6cm}rp{5.6cm}}
+\toprule
+Etapa & Observações restantes & Motivo\\
+\midrule
+Base original (RHFS 2024, arquivo público) & 4.425 & \\
+Com os oito preditores completos (base de modelagem) & 2.522 & Algum preditor com código -9 ou -8 (sobretudo o valor por unidade)\\
+Modelo linear: com despesa operacional informada & 1.386 & OPEX\_R = -9 em grande parte dos registros\\
+Modelo linear: sem despesa implausível & 1.381 & Despesa abaixo de US\$ 100 por unidade ao ano\\
+Modelo logístico: com resposta sobre hipoteca & 2.392 & DEBT = -9 vira ausente\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+Três decisões mudam o resultado e merecem explicação. A primeira é a
+despesa operacional ausente: ela falta em 61\% da base bruta, e a falta
+é maior entre os imóveis grandes (só 29\% dos imóveis com 50 ou mais
+unidades informaram o valor, contra 53\% dos de uma unidade). Por isso o
+modelo linear usa 1.381 propriedades, pouco mais da metade da base de
+modelagem. A segunda são os valores implausíveis: 5 propriedades
+declararam menos de US\$ 100 de despesa por unidade no ano inteiro,
+cerca de US\$ 8 por mês. Tratamos esses valores como erro de registro. A
+terceira são os pesos amostrais, discutidos na próxima seção.
+
+A base de modelagem foi dividida uma única vez em treino (2.016
+propriedades, 80\%) e teste (506), com a semente 2024 do Check-in \#3 e
+sorteio estratificado pela situação de DEBT (com hipoteca, sem hipoteca
+e sem resposta). Todas as escolhas de modelo e de limiar foram feitas no
+treino; o teste foi usado uma vez, no fim. Os tratamentos de rotina
+estão no Apêndice B.
+
+\section{O que os dados mostram}\label{o-que-os-dados-mostram}
+
+\textbf{A amostra não se parece com a população, e isso exige os pesos.}
+Os imóveis com 50 ou mais unidades são 56\% da amostra, mas só 0,4\% das
+propriedades de aluguel do país; imóveis de uma única unidade são 83\%
+da população (Figura~\ref{fig-composicao}). No Check-in \#2 misturamos
+números da amostra e da população. Na amostra, a mediana é de 76
+unidades por propriedade, coerente com a maioria acima de 50; com os
+pesos, a mediana para o país é de 1 unidade. Quando falamos da
+população, usamos os pesos e calculamos o erro pelo método de replicação
+da própria pesquisa (Ash 2014). Sem pesos, 59\% das propriedades da
+amostra têm hipoteca; com pesos, a estimativa para o país cai para 38\%.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-composicao-1.pdf}}
+
+}
+
+\caption{\label{fig-composicao}Imóveis grandes são maioria na amostra e
+minoria na população.}
+
+\end{figure}%
+
+\textbf{A despesa por unidade varia muito entre imóveis.} Na base do
+modelo linear, metade das propriedades gasta entre US\$ 2.720 e US\$
+7.048 por unidade ao ano, com mediana de US\$ 4.730. Com pesos, a
+mediana estimada para o país é US\$ 4.328 (entre US\$ 2.638 e US\$
+6.019). A distribuição é muito assimétrica, e por isso o modelo usa o
+logaritmo da despesa.
+
+\textbf{Imóveis geridos pelo próprio dono gastam menos por unidade.} A
+mediana é de US\$ 3.470 quando o dono ou alguém da família cuida do
+imóvel e de US\$ 5.348 quando há empresa administradora
+(Figura~\ref{fig-opex-gestao}). Parte dessa diferença pode vir do fato
+de que o trabalho do dono não entra como despesa, ponto que retomamos na
+seção 6.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-opex-gestao-1.pdf}}
+
+}
+
+\caption{\label{fig-opex-gestao}Imóveis administrados por terceiros têm
+despesa por unidade mais alta.}
+
+\end{figure}%
+
+\textbf{Hipoteca é mais comum nos imóveis maiores.} Na base da
+logística, 32\% dos imóveis de uma unidade têm hipoteca, contra 65\% dos
+imóveis com 50 ou mais unidades (Figura~\ref{fig-hip-faixa}). A relação
+é clara, mas o porte sozinho separa mal quem tem e quem não tem dívida
+dentro de cada faixa.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-hip-faixa-1.pdf}}
+
+}
+
+\caption{\label{fig-hip-faixa}A proporção de imóveis com hipoteca cresce
+com o número de unidades.}
+
+\end{figure}%
+
+\section{Modelos: o que explicam e o que
+preveem}\label{modelos-o-que-explicam-e-o-que-preveem}
+
+Os dois modelos usam os oito preditores do Check-in \#3 e foram
+ajustados no R (R Core Team 2024), com os pacotes \texttt{rsample} e
+\texttt{yardstick} para validação e métricas (Frick et al., s.d.; Kuhn,
+Vaughan, e Hvitfeldt, s.d.) e \texttt{ggplot2} para os gráficos (Wickham
+2016). A teoria segue os capítulos 3, 4 e 5 de James et al. (2021). As
+categorias de referência são as mesmas do Check-in \#3: gestão por
+empresa administradora, estrato de 5 a 24 unidades e ``não'' nas
+variáveis de sim ou não.
+
+\subsection{Regressão linear: despesa operacional por
+unidade}\label{regressuxe3o-linear-despesa-operacional-por-unidade}
+
+A resposta é o logaritmo da despesa anual por unidade, então cada
+coeficiente se lê como variação percentual na despesa, comparando
+imóveis iguais nos demais preditores. A Tabela~\ref{tbl-coef-lin} traz o
+modelo final, ajustado com 1.108 propriedades do treino.
+
+\begin{table}
+
+\caption{\label{tbl-coef-lin}Modelo linear final: coeficientes,
+intervalos de confiança de 95\% e variação percentual na despesa por
+unidade.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lrrrr}
+\toprule
+Termo & Coef. & IC 95\% & Variação (\%) & IC 95\% da variação\\
+\midrule
+Intercepto & 6,256 & {}[5,616; 6,897] &  & \\
+ln(nº de unidades) & 0,027 & {}[-0,007; 0,062] &  & \\
+ln(valor de mercado por unidade) & 0,170 & {}[0,120; 0,219] &  & \\
+Gestão: Dono ou agente não pago & -0,288 & {}[-0,415; -0,161] & -25,0 & {}[-34,0; -14,9]\\
+Gestão: Agente contratado & 0,009 & {}[-0,108; 0,125] & 0,9 & {}[-10,2; 13,3]\\
+Gestão: Outra & 0,019 & {}[-0,372; 0,409] & 1,9 & {}[-31,1; 50,5]\\
+Dono tem outras propriedades & -0,144 & {}[-0,234; -0,054] & -13,4 & {}[-20,9; -5,3]\\
+Anuncia vagas & 0,141 & {}[0,005; 0,277] & 15,2 & {}[0,5; 32,0]\\
+Tem espaço comercial & 0,295 & {}[0,106; 0,485] & 34,4 & {}[11,2; 62,4]\\
+Eletricidade incluída no aluguel & 0,096 & {}[-0,041; 0,232] & 10,0 & {}[-4,0; 26,2]\\
+Estrato amostral: 1 & 0,032 & {}[-0,158; 0,222] & 3,3 & {}[-14,6; 24,9]\\
+Estrato amostral: 2 a 4 & 0,020 & {}[-0,112; 0,151] & 2,0 & {}[-10,6; 16,4]\\
+Estrato amostral: 25 a 49 & 0,056 & {}[-0,086; 0,198] & 5,7 & {}[-8,3; 21,9]\\
+Estrato amostral: 50 ou mais & 0,094 & {}[-0,096; 0,285] & 9,9 & {}[-9,1; 33,0]\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+Os coeficientes que importam para a decisão da Agência são cinco.
+Imóveis administrados pelo dono ou por um agente não pago gastam 25,0\%
+menos por unidade do que os administrados por empresa (IC 95\%: 14,9\% a
+34,0\% menos); com agente contratado, a despesa é praticamente igual à
+das empresas. Imóveis com espaço comercial gastam 34,4\% mais (11,2\% a
+62,4\%). Quando o dono tem outras propriedades, a despesa é 13,4\% menor
+(5,3\% a 20,9\% menor). Os dois preditores numéricos estão em log, e o
+coeficiente é uma elasticidade: cada vez que o valor de mercado por
+unidade dobra, a despesa por unidade é 12,5\% maior (IC 95\%: 8,7\% a
+16,4\%), enquanto dobrar o número de unidades está associado a uma
+variação de 1,9\%, com intervalo que inclui o zero (-0,5\% a 4,4\%).
+Anunciar vagas está associado a uma despesa 15,2\% maior, com intervalo
+que quase toca o zero; eletricidade incluída no aluguel e o estrato
+amostral têm intervalos que incluem o zero.
+
+O modelo explica 11,8\% da variação da despesa por unidade no treino (R²
+ajustado de 0,107), com erro padrão residual de 0,752 na escala log. No
+Check-in \#3, a receita total tinha R² de 0,94 com os mesmos preditores,
+mas quase tudo vinha do tamanho do imóvel: medida por unidade, a receita
+tem R² de 0,26 (Apêndice C). Ou seja, as características disponíveis
+separam grupos de imóveis, mas a maior parte da diferença entre um
+imóvel e outro vem de fatores que a pesquisa não mede, como localização,
+idade e estado de conservação. O diagnóstico (Apêndice C) mostra
+resíduos com variância razoavelmente constante e caudas um pouco mais
+pesadas que a normal; 16 observações têm resíduo estudentizado acima de
+3 em módulo, nenhuma com distância de Cook acima de 0,037, e não há
+colinearidade preocupante.
+
+\subsection{Regressão logística: ter
+hipoteca}\label{regressuxe3o-loguxedstica-ter-hipoteca}
+
+A resposta é ter hipoteca ou dívida semelhante (DEBT = 1, conferido no
+dicionário), e a classe de interesse é ``Sim'', segundo nível do fator.
+A Tabela~\ref{tbl-or} mostra as razões de chances do modelo final,
+ajustado com 1.910 propriedades.
+
+\begin{table}
+
+\caption{\label{tbl-or}Modelo logístico final: razões de chances de ter
+hipoteca, com intervalos de confiança de 95\%.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lrrr}
+\toprule
+Termo & Razão de chances & IC 95\% & p\\
+\midrule
+ln(nº de unidades) & 1,34 & {}[1,25; 1,44] & < 0,001\\
+ln(valor de mercado por unidade) & 1,20 & {}[1,09; 1,32] & < 0,001\\
+Gestão: Dono ou agente não pago & 1,22 & {}[0,93; 1,59] & 0,156\\
+Gestão: Agente contratado & 1,15 & {}[0,91; 1,45] & 0,252\\
+Gestão: Outra & 0,86 & {}[0,42; 1,76] & 0,683\\
+Dono tem outras propriedades & 0,77 & {}[0,63; 0,93] & 0,007\\
+Anuncia vagas & 1,39 & {}[1,03; 1,87] & 0,032\\
+Tem espaço comercial & 1,16 & {}[0,78; 1,75] & 0,457\\
+Eletricidade incluída no aluguel & 1,03 & {}[0,77; 1,38] & 0,838\\
+Estrato amostral: 1 & 1,21 & {}[0,79; 1,86] & 0,376\\
+Estrato amostral: 2 a 4 & 1,49 & {}[1,12; 1,99] & 0,006\\
+Estrato amostral: 25 a 49 & 1,17 & {}[0,88; 1,58] & 0,285\\
+Estrato amostral: 50 ou mais & 0,87 & {}[0,60; 1,28] & 0,481\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+Mantidas as demais características, cada vez que o número de unidades
+dobra a chance de ter hipoteca fica multiplicada por 1,23 (IC 95\%: 1,17
+a 1,29), e cada vez que o valor por unidade dobra, por 1,13. Quando o
+dono tem outras propriedades, a chance é 0,77 vez a de quem não tem
+(23\% menor), e quem anuncia vagas tem chance 1,39 vez maior. São as
+mesmas direções do Check-in \#3.
+
+Em probabilidade, um imóvel de 12 unidades, com valor de US\$ 120 mil
+por unidade, administrado por empresa e sem anúncios (perfil 1) tem 43\%
+de probabilidade estimada de ter hipoteca. Se o dono desse imóvel
+tivesse outras propriedades, a probabilidade cairia para 37\%. Um imóvel
+de 150 unidades, com US\$ 200 mil por unidade e que anuncia vagas
+(perfil 2), tem 68\%.
+
+\subsection{Validação cruzada no
+treino}\label{validauxe7uxe3o-cruzada-no-treino}
+
+Para escolher os modelos usamos validação cruzada com 10 partes, só no
+treino e com as mesmas partes para todos os candidatos
+(Tabela~\ref{tbl-cv}). Na regressão linear comparamos os quatro modelos
+do Check-in \#3: o nulo, o inicial (porte e valor por unidade), o
+ampliado (oito preditores) e o modificado (ampliado com o termo
+quadrático do porte). O ampliado e o modificado empatam: a diferença de
+RMSE é de 0,001, muito menor que o erro padrão da validação (0,025).
+Ficamos com o \textbf{ampliado}, que é o mais simples entre os dois e
+tem leitura direta. O termo quadrático, que no Check-in \#3 corrigia a
+curvatura da receita total, não ajuda quando a resposta é medida por
+unidade. Na logística, o modelo múltiplo teve AUC médio de 0,639 contra
+0,628 do modelo simples, só com o porte, e foi o escolhido.
+
+\begin{table}
+
+\caption{\label{tbl-cv}Validação cruzada com 10 partes no treino. RMSE
+na escala log para a linear; AUC e log-loss para a logística. EP = erro
+padrão entre as partes.}
+
+\centering{
+
+\small
+
+\begin{tabular}{llrlrr}
+\toprule
+Regressão & Modelo & Coef. & Métrica & Média & EP\\
+\midrule
+Linear & Nulo & 0 & RMSE & 0,792 & 0,029\\
+Linear & Inicial & 2 & RMSE & 0,766 & 0,025\\
+Linear & Ampliado & 13 & RMSE & 0,755 & 0,025\\
+Linear & Modificado & 14 & RMSE & 0,754 & 0,025\\
+Logística & Múltiplo &  & AUC & 0,639 & 0,013\\
+Logística & Simples &  & AUC & 0,628 & 0,011\\
+Logística & Múltiplo &  & Log-loss & 0,654 & 0,006\\
+Logística & Simples &  & Log-loss & 0,657 & 0,004\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+O limiar de classificação também saiu do treino, das previsões feitas
+fora de cada parte da validação cruzada. No Check-in \#3 o limiar de 0,4
+foi escolhido sem um custo explícito. Agora o custo vem da decisão da
+Agência: deixar de fora um imóvel com hipoteca custa 2 vezes o custo de
+visitar à toa um imóvel sem hipoteca, porque o imóvel esquecido perde o
+refinanciamento e a visita extra só gasta tempo da equipe. O limiar de
+menor custo foi 0,31: o imóvel é classificado como ``tem hipoteca''
+quando a probabilidade prevista passa desse valor. O Apêndice C mostra
+como o limiar muda para outras razões de custo.
+
+\subsection{Avaliação final no
+teste}\label{avaliauxe7uxe3o-final-no-teste}
+
+Com os modelos escolhidos, usamos o teste uma única vez. Na regressão
+linear, o RMSE de teste foi 0,771 contra 0,815 do modelo nulo, que prevê
+sempre a média. O ganho existe, mas é pequeno, coerente com o R² baixo.
+
+Na logística, o AUC de teste foi 0,592. Com o limiar de 0,31, o modelo
+classificou quase todos os imóveis como ``tem hipoteca''
+(Tabela~\ref{tbl-teste-log}): a sensibilidade foi de 99,6\%, a
+especificidade de 4,8\% e a precisão de 58,0\%, quase igual à proporção
+de imóveis com hipoteca no teste (56,8\%). O custo total da regra do
+modelo no teste foi 200, contra 208 de visitar todos e 548 de não
+visitar ninguém. Para os custos da Agência, o modelo economiza muito
+pouco em relação a visitar todos. Com o limiar de 0,5, a especificidade
+subiria para 41,3\%, mas a sensibilidade cairia para 71,9\%, deixando de
+fora imóveis que a Agência quer alcançar.
+
+\begin{table}
+
+\caption{\label{tbl-teste-log}Modelo logístico no conjunto de teste:
+matriz de confusão com o limiar escolhido no treino.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lrr}
+\toprule
+  & Real: não tem & Real: tem\\
+\midrule
+Previsto: não tem & 10 & 1\\
+Previsto: tem & 198 & 273\\
+Total & 208 & 274\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\subsection{O que o erro de previsão
+significa}\label{o-que-o-erro-de-previsuxe3o-significa}
+
+Na escala original, o RMSE de teste corresponde a um fator de erro
+típico de 2,2: a despesa real costuma ficar entre a previsão dividida
+por 2,2 e a previsão multiplicada por esse valor. Em 74\% dos imóveis de
+teste, a despesa real ficou entre a metade e o dobro do previsto, e o
+erro mediano foi de 44\% para mais ou para menos. A
+Tabela~\ref{tbl-perfis} mostra o que isso representa para os dois perfis
+do Check-in \#3: a média de imóveis do perfil 1 é estimada com boa
+precisão, mas um imóvel novo desse perfil pode gastar de US\$ 922 a US\$
+17.916 por unidade.
+
+\begin{table}
+
+\caption{\label{tbl-perfis}Despesa operacional anual por unidade
+prevista para dois perfis (US\$), ambos administrados por empresa, sem
+espaço comercial e sem eletricidade incluída. O intervalo para a média
+vale para o conjunto de imóveis do perfil; o intervalo de predição, para
+um imóvel isolado.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lp{5cm}rrr}
+\toprule
+Perfil & Descrição & Previsão & IC 95\% (média) & IP 95\% (um imóvel)\\
+\midrule
+1 & 12 unidades, US\$ 120 mil por unidade, não anuncia & 4.064 & {}[3.479; 4.747] & {}[922; 17.916]\\
+2 & 150 unidades, US\$ 200 mil por unidade, anuncia & 6.010 & {}[4.950; 7.297] & {}[1.357; 26.618]\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\section{Limitações: até onde o cliente pode
+ir}\label{limitauxe7uxf5es-atuxe9-onde-o-cliente-pode-ir}
+
+\textbf{Limitações dos dados.}
+
+\begin{itemize}
+\tightlist
+\item
+  A despesa operacional falta em 61\% das propriedades, e mais nas
+  grandes. Se quem não informou gasta de forma diferente de quem
+  informou, os coeficientes podem estar distorcidos.
+\item
+  O valor de mercado por unidade falta em 32\% da base e é o principal
+  motivo de exclusão da base de modelagem.
+\item
+  A pesquisa não cobre habitação pública nem imóveis construídos depois
+  de 2020, e a taxa de resposta foi de 41,5\%.
+\item
+  Faltam variáveis importantes para custo: localização, idade dos
+  prédios, estado de conservação e a composição da despesa. O trabalho
+  do dono que administra o próprio imóvel não aparece como despesa, o
+  que pode explicar parte da diferença por forma de gestão.
+\item
+  A receita (TOTCOLL) é arredondada em faixas largas: 341 propriedades
+  têm exatamente US\$ 25 mil e 116 aparecem com zero, que na verdade são
+  receitas abaixo de US\$ 12,5 mil. Por isso ela não serviu como
+  resposta.
+\end{itemize}
+
+\textbf{Limitações dos modelos.}
+
+\begin{itemize}
+\tightlist
+\item
+  Os modelos foram ajustados sem pesos e descrevem as propriedades que
+  responderam, que são em sua maioria grandes. Refeito com pesos
+  (Apêndice C), o modelo linear mantém o sinal e aumenta o efeito da
+  gestão pelo dono e do valor por unidade, mas o coeficiente de ``dono
+  tem outras propriedades'' muda de sinal. A diferença por forma de
+  gestão é robusta; a por carteira do dono não é.
+\item
+  O modelo linear explica uma parte pequena da variação. Serve para
+  comparar grupos, não para prever o custo de um imóvel específico.
+\item
+  A logística discrimina pouco (AUC de teste de 0,59) e, com os custos
+  definidos, quase não supera a regra de visitar todos.
+\item
+  Perfis raros, como gestão ``outra'' (20 propriedades na base linear),
+  têm intervalos muito largos.
+\end{itemize}
+
+\textbf{O que este relatório permite concluir.} Que, entre imóveis
+parecidos, a gestão pelo próprio dono está associada a uma despesa por
+unidade cerca de 25\% menor e o espaço comercial a uma despesa cerca de
+34\% maior; que o padrão do imóvel pesa mais que o tamanho; que cerca de
+38\% dos imóveis de aluguel do país têm hipoteca, com chance maior nos
+imóveis grandes.
+
+\textbf{O que ele não permite concluir.} Que trocar a forma de gestão de
+um imóvel mudaria sua despesa: os dados são observacionais e mostram
+associação, não efeito. Também não permite prever com segurança a
+despesa de um imóvel isolado nem identificar, imóvel a imóvel, quem tem
+hipoteca.
+
+\section{Recomendações}\label{recomendauxe7uxf5es}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Criar faixas de referência por forma de gestão e por uso
+  comercial.} Imóveis administrados por empresa ou agente contratado
+  gastam cerca de 25\% a mais por unidade do que os geridos pelo dono, e
+  os que têm espaço comercial gastam 34\% a mais (seção 5.1,
+  Tabela~\ref{tbl-coef-lin}). Um valor único paga de menos a quem
+  terceiriza a gestão.
+\item
+  \textbf{Usar o padrão do imóvel, e não o número de unidades, para
+  ajustar o valor.} A despesa por unidade sobe 12\% quando o valor por
+  unidade dobra, enquanto o número de unidades não mostrou relação clara
+  com ela (seção 5.1).
+\item
+  \textbf{Não usar o modelo para escolher quem visitar na linha de
+  refinanciamento.} Com os custos combinados, a triagem pelo modelo
+  custou quase o mesmo que visitar todos (seção 5.4,
+  Tabela~\ref{tbl-teste-log}). É mais barato perguntar sobre a hipoteca
+  no próprio cadastro do programa.
+\item
+  \textbf{Coletar melhor os dados de despesa.} Tornar obrigatória a
+  despesa operacional anual no cadastro, separada por tipo (manutenção,
+  seguro, administração, serviços), e registrar o tempo que o dono
+  dedica à gestão. Isso resolveria a maior limitação deste estudo, a
+  despesa ausente em 61\% dos imóveis, e permitiria separar custo real
+  de trabalho não pago (seções 3 e 6).
+\end{enumerate}
+
+\section*{Referências}\label{referuxeancias}
+\addcontentsline{toc}{section}{Referências}
+
+\phantomsection\label{refs}
+\begin{CSLReferences}{1}{0}
+\bibitem[\citeproctext]{ref-quarto}
+Allaire, J. J., Charles Teague, Carlos Scheidegger, Yihui Xie, e
+Christophe Dervieux. s.d. \emph{Quarto}. \url{https://quarto.org}.
+
+\bibitem[\citeproctext]{ref-ash2014sdr}
+Ash, Stephen. 2014. {``Using Successive Difference Replication for
+Estimating Variances''}. \emph{Survey Methodology} 40 (1): 47--59.
+
+\bibitem[\citeproctext]{ref-fox2019car}
+Fox, John, e Sanford Weisberg. 2019. \emph{An R Companion to Applied
+Regression}. 3º ed. Thousand Oaks, CA: Sage.
+
+\bibitem[\citeproctext]{ref-rsample}
+Frick, Hannah, Fanny Chow, Max Kuhn, Michael Mahoney, Julia Silge, e
+Hadley Wickham. s.d. \emph{rsample: General Resampling Infrastructure}.
+\url{https://rsample.tidymodels.org}.
+
+\bibitem[\citeproctext]{ref-james2021islr}
+James, Gareth, Daniela Witten, Trevor Hastie, e Robert Tibshirani. 2021.
+\emph{An Introduction to Statistical Learning: with Applications in R}.
+2º ed. New York: Springer.
+
+\bibitem[\citeproctext]{ref-yardstick}
+Kuhn, Max, Davis Vaughan, e Emil Hvitfeldt. s.d. \emph{yardstick: Tidy
+Characterizations of Model Performance}.
+\url{https://yardstick.tidymodels.org}.
+
+\bibitem[\citeproctext]{ref-rcore}
+R Core Team. 2024. \emph{R: A Language and Environment for Statistical
+Computing}. Vienna, Austria: R Foundation for Statistical Computing.
+\url{https://www.R-project.org/}.
+
+\bibitem[\citeproctext]{ref-rhfs2024codebook}
+U.S. Census Bureau. 2025a. {``2024 Rental Housing Finance Survey:
+Codebook, Version 1''}. Dicionário de variáveis
+(Codebook-Version-1.pdf).
+
+\bibitem[\citeproctext]{ref-rhfs2024metodologia}
+---------. 2025b. {``2024 Rental Housing Finance Survey: Full
+Methodology''}. Documento técnico (2024-Full-Methodology.pdf).
+
+\bibitem[\citeproctext]{ref-rhfs2024dados}
+U.S. Census Bureau, e U.S. Department of Housing and Urban Development.
+2025. {``Rental Housing Finance Survey 2024: Public Use File''}. Arquivo
+rhfspuf2024.csv.
+
+\bibitem[\citeproctext]{ref-wickham2016ggplot2}
+Wickham, Hadley. 2016. \emph{ggplot2: Elegant Graphics for Data
+Analysis}. New York: Springer-Verlag.
+
+\end{CSLReferences}
+
+\newpage
+
+\section*{Apêndices}\label{apuxeandices}
+\addcontentsline{toc}{section}{Apêndices}
+
+\subsection*{Apêndice A. Dicionário das variáveis
+usadas}\label{apuxeandice-a.-dicionuxe1rio-das-variuxe1veis-usadas}
+\addcontentsline{toc}{subsection}{Apêndice A. Dicionário das variáveis
+usadas}
+
+\begin{table}
+
+\caption{\label{tbl-dicionario}Dicionário das variáveis usadas e
+citadas, segundo o dicionário da RHFS 2024, com o tratamento aplicado.}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{2.6cm}p{3cm}p{1.5cm}p{3.6cm}p{4cm}}
+\toprule
+Código & Descrição & Tipo & Unidade ou categorias & Observação\\
+\midrule
+OPEX\_R & Despesa operacional total sem impostos, 2023 & Contínua & US\$ por ano; -9 não informado & Arredondada com erro inferior a 1\%; dividida por NUMUNITS\_R; abaixo de US\$ 100 por unidade vira ausente\\
+NUMUNITS\_R & Número de unidades na propriedade & Contínua & Unidades (1 em diante) & Com limite superior (topcoded); usada em log\\
+MRKTVALPU\_R & Valor de mercado por unidade & Contínua & US\$; -9 & Usada em log\\
+MNGMNT & Responsável pela gestão diária & Categórica & 1 dono ou agente não pago; 2 agente contratado; 3 empresa; 4 outra; -9 & Ref.: empresa (3)\\
+OWNOTHPROP & Dono possui outras propriedades & Categórica & 1 sim; 2 não; -9; -8 & Ref.: não\\
+ADVERTISE & Usa anúncios para alugar & Categórica & 1 sim; 2 não; -9; -8 & Ref.: não\\
+COMMSPACE & Tem espaço de uso comercial & Categórica & 1 sim; 2 não; -9 & Ref.: não\\
+IELEC & Eletricidade incluída no aluguel & Categórica & 1 sim; 2 não; -9 & Ref.: não\\
+SAMPSTRATA & Estrato em que o prédio foi sorteado & Categórica & 00 1 un.; 01 2-4; 02 5-24; 03 25-49; 04 50+ & Ref.: 5 a 24 unidades\\
+DEBT & Tem hipoteca ou dívida semelhante & Categórica & 1 sim; 2 não; -9 & Evento = sim (segundo nível do fator)\\
+TOTCOLL & Aluguel total recebido em 2023 & Contínua & US\$; -9; -8 & Arredondado a US\$ 25 mil, 100 mil ou 1 milhão; só no Apêndice C\\
+NUMCAT\_R & Faixa de unidades & Categórica & 1; 2-4; 5-24; 25-49; 50+ & Só para descrever a amostra\\
+WEIGHT & Peso da propriedade & Contínua & Propriedades representadas & Igual a REPWGT0\\
+REPWGT1--100 & Pesos replicados & Contínua & Propriedades representadas & Erro padrão por replicação\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\subsection*{Apêndice B. Tratamentos de
+rotina}\label{apuxeandice-b.-tratamentos-de-rotina}
+\addcontentsline{toc}{subsection}{Apêndice B. Tratamentos de rotina}
+
+\begin{itemize}
+\tightlist
+\item
+  A base foi lida do arquivo CSV original, sem nenhuma edição manual.
+\item
+  Os códigos -9 e -8 foram convertidos em ausentes apenas nas variáveis
+  usadas. O dicionário não prevê outros códigos especiais para essas
+  variáveis.
+\item
+  O número de unidades e o valor por unidade entraram em logaritmo
+  natural, como no Check-in \#3.
+\item
+  Os pesos WEIGHT e REPWGT0 são idênticos na base; usamos WEIGHT. O erro
+  padrão das estimativas populacionais segue a fórmula da pesquisa, com
+  fator 4/100 sobre a soma dos desvios das 100 réplicas.
+\item
+  Sementes: \texttt{set.seed(2024)} na divisão treino/teste e nas partes
+  da validação cruzada linear, e \texttt{set.seed(2025)} nas partes da
+  logística. A divisão foi refeita com o pacote \texttt{rsample}, com a
+  mesma semente e a mesma estratificação do Check-in \#3.
+\end{itemize}
+
+\subsection*{Apêndice C. Diagnóstico completo dos
+modelos}\label{apuxeandice-c.-diagnuxf3stico-completo-dos-modelos}
+\addcontentsline{toc}{subsection}{Apêndice C. Diagnóstico completo dos
+modelos}
+
+\begin{table}
+
+\caption{\label{tbl-respostas}Quanto os oito preditores explicam de cada
+resposta possível (modelo ampliado, treino).}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{7cm}rrr}
+\toprule
+Resposta & Observações & R² & R² ajustado\\
+\midrule
+ln(receita total), como no Check-in \#3 & 1.346 & 0,939 & 0,939\\
+ln(receita por unidade) & 1.346 & 0,260 & 0,253\\
+ln(despesa operacional por unidade) & 1.108 & 0,118 & 0,107\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+A Tabela~\ref{tbl-respostas} responde à devolutiva do Check-in \#3: com
+os mesmos preditores, o R² cai de 0,94 para 0,26 quando a receita é
+medida por unidade. Quase tudo o que o modelo de receita total explicava
+era o tamanho do imóvel.
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-diag-lin-1.pdf}}
+
+}
+
+\caption{\label{fig-diag-lin}Resíduos do modelo linear: sem padrão claro
+contra os valores ajustados.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-qq-lin-1.pdf}}
+
+}
+
+\caption{\label{fig-qq-lin}Gráfico quantil-quantil dos resíduos do
+modelo linear: caudas um pouco mais pesadas que a normal.}
+
+\end{figure}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-cook-1.pdf}}
+
+}
+
+\caption{\label{fig-cook}Nenhuma observação tem influência alta sobre o
+modelo linear (distância de Cook).}
+
+\end{figure}%
+
+69 observações passam da referência de 4/n (linha tracejada), mas a
+maior distância é 0,037, longe de 1. A Tabela~\ref{tbl-vif} mostra que
+não há colinearidade preocupante: o maior GVIF ajustado é 1,56 (Fox e
+Weisberg 2019).
+
+\begin{table}
+
+\caption{\label{tbl-vif}GVIF ajustado pelo número de graus de liberdade,
+modelo linear ampliado.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lrr}
+\toprule
+Variável & GL & GVIF$^{1/(2\cdot GL)}$\\
+\midrule
+log\_unidades & 1 & 1,56\\
+log\_valor\_unid & 1 & 1,09\\
+gestao & 3 & 1,09\\
+outras\_prop & 1 & 1,02\\
+propaganda & 1 & 1,25\\
+comercial & 1 & 1,03\\
+eletricidade & 1 & 1,02\\
+estrato & 4 & 1,08\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\begin{table}
+
+\caption{\label{tbl-pesos}Sensibilidade aos pesos amostrais:
+coeficientes do modelo linear ajustado sem e com pesos (mesmos dados de
+treino). Os erros padrão do ajuste ponderado não consideram o desenho
+amostral e não são mostrados.}
+
+\centering{
+
+\small
+
+\begin{tabular}{lrrr}
+\toprule
+Termo & Sem pesos & Com pesos & Diferença\\
+\midrule
+Intercepto & 6,256 & 4,765 & -1,491\\
+ln(nº de unidades) & 0,027 & -0,005 & -0,033\\
+ln(valor de mercado por unidade) & 0,170 & 0,289 & 0,120\\
+Gestão: Dono ou agente não pago & -0,288 & -0,421 & -0,133\\
+Gestão: Agente contratado & 0,009 & 0,173 & 0,164\\
+Gestão: Outra & 0,019 & -0,199 & -0,218\\
+Dono tem outras propriedades & -0,144 & 0,102 & 0,247\\
+Anuncia vagas & 0,141 & 0,129 & -0,012\\
+Tem espaço comercial & 0,295 & 0,211 & -0,085\\
+Eletricidade incluída no aluguel & 0,096 & 0,105 & 0,009\\
+Estrato amostral: 1 & 0,032 & -0,090 & -0,122\\
+Estrato amostral: 2 a 4 & 0,020 & 0,041 & 0,021\\
+Estrato amostral: 25 a 49 & 0,056 & -0,031 & -0,086\\
+Estrato amostral: 50 ou mais & 0,094 & 0,519 & 0,425\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{relatorio_files/figure-pdf/fig-limiar-1.pdf}}
+
+}
+
+\caption{\label{fig-limiar}Custo médio por imóvel, nas previsões fora
+das partes da validação cruzada, para cada limiar. A linha vertical
+marca o limiar escolhido.}
+
+\end{figure}%
+
+\begin{table}
+
+\caption{\label{tbl-limiares}Limiar de menor custo para outras razões
+entre o custo de um falso negativo e o de um falso positivo.}
+
+\centering{
+
+\small
+
+\begin{tabular}{rr}
+\toprule
+Custo FN / custo FP & Limiar\\
+\midrule
+1,0 & 0,48\\
+1,5 & 0,45\\
+2,0 & 0,31\\
+3,0 & 0,30\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\subsection*{Apêndice D. Registro de
+correções}\label{apuxeandice-d.-registro-de-correuxe7uxf5es}
+\addcontentsline{toc}{subsection}{Apêndice D. Registro de correções}
+
+\begin{table}
+
+\caption{\label{tbl-correcoes}O que foi apontado nas devolutivas e nas
+revisões do grupo, e onde está a correção.}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{2.4cm}p{6cm}p{6.2cm}}
+\toprule
+Origem & Apontamento & O que foi feito\\
+\midrule
+Check-in \#1 & Faltou apresentar unidade observacional, número de observações, número de variáveis e estrutura dos arquivos & Seção 2\\
+Check-in \#1 & Dicionário parcial sem tipo, unidade ou categorias e observação & Apêndice A, com essas colunas\\
+Check-in \#1 & Faltaram as fontes consultadas e o papel das cinco variáveis de maior interesse & Seção 2 e referências\\
+Check-in \#2 & Não havia gráficos das distribuições e relações & Seção 4 e Apêndice C, gerados no documento\\
+Check-in \#2 & MRKTVAL\_R, TOTCOLL, NUMBLD\_R e ADVERTISE ausentes da análise & Valor de mercado (por unidade) e ADVERTISE nos modelos; TOTCOLL discutida nas seções 2 e 6 e no Apêndice C; NUMBLD\_R substituída pelo estrato amostral, como no Check-in \#3\\
+Check-in \#2 & Mediana de NUMUNITS\_R (12) incompatível com 56\% das propriedades com 50 ou mais unidades & Mediana da amostra e da população calculadas separadamente (seção 4)\\
+Check-in \#2 & Marca de citação de assistente de IA esquecida nas atas & Texto revisado; citações vêm do arquivo .bib\\
+Check-in \#2 & RENT, TOTCOLL e MRKTVAL\_R com poucos valores distintos & Conferido no dicionário: valores arredondados em faixas largas (seção 2 e Apêndice A)\\
+Check-in \#2 & Correlação entre unidades e despesa total não mostra ganho de escala & Resposta do modelo linear é a despesa por unidade (seção 5.1)\\
+Check-in \#2 & Proporção com hipoteca generalizada sem pesos & Estimativa com pesos e erro por replicação (seção 4)\\
+Check-in \#2 & Descoberta tirada da documentação, não da exploração & Achados da seção 4 calculados a partir dos dados\\
+Check-in \#3 & Codebook não consultado; evento DEBT = 1 a confirmar & Confirmado no dicionário: 1 = tem hipoteca; evento = Sim. Rótulos de todas as categorias conferidos (Apêndice A)\\
+Check-in \#3 & Código não enviado; texto citava equivalentes de funções & Projeto Quarto com scripts R; métricas do yardstick com event\_level = second\\
+Check-in \#3 & R² de 0,94 refletia quase só o tamanho do imóvel & Receita por unidade modelada (R² cai para 0,26, Apêndice C); resposta final passou a ser a despesa por unidade\\
+Check-in \#3 & Limiar de 0,4 sem custo concreto (especificidade de 19\%) & Limiar escolhido pelo custo dos erros na validação cruzada (seção 5.3 e Apêndice C)\\
+Check-in \#3 & Piso de US\$ 25 mil na receita a confirmar & Confirmado no dicionário: arredondamento de TOTCOLL (seção 6)\\
+Revisão do grupo & Modelos comparados pelo RMSE do teste & Escolha por validação cruzada no treino; teste usado uma vez (seção 5)\\
+Revisão do grupo & REPWGT0 tratado como peso diferente de WEIGHT & São idênticos; usamos WEIGHT e as 100 réplicas\\
+Revisão do grupo & Código -7 tratado como ausente & Não existe no dicionário para essas variáveis; removido\\
+Revisão do grupo & Scripts com caminhos fixos e trechos duplicados & Caminhos relativos e scripts únicos em R/\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+\subsection*{Apêndice E. Ficha técnica de
+reprodutibilidade}\label{apuxeandice-e.-ficha-tuxe9cnica-de-reprodutibilidade}
+\addcontentsline{toc}{subsection}{Apêndice E. Ficha técnica de
+reprodutibilidade}
+
+Para refazer o relatório do zero: abrir \texttt{checkin4-rhfs.Rproj} no
+RStudio, conferir que o arquivo \texttt{dados/brutos/rhfspuf2024.csv}
+está presente e clicar em \emph{Render} no arquivo
+\texttt{relatorio.qmd} (ou rodar \texttt{quarto\ render\ relatorio.qmd}
+no terminal). O PDF é gerado pelo LaTeX (pdflatex); se o computador não
+tiver uma distribuição LaTeX, basta rodar
+\texttt{quarto\ install\ tinytex} uma vez. O script
+\texttt{R/00\_pacotes.R} instala os pacotes que faltarem. A renderização
+lê os dados brutos, gera as bases em \texttt{dados/processados/}, ajusta
+os modelos e monta o PDF (Allaire et al., s.d.). Nenhum número do texto
+foi digitado à mão.
+
+Ambiente usado na renderização: R version 4.4.3 (2025-02-28),
+x86\_64-conda-linux-gnu. Versões dos pacotes: readr 2.2.0, dplyr 1.2.1,
+tidyr 1.3.2, tibble 3.3.1, purrr 1.2.2, forcats 1.0.1, ggplot2 4.0.5,
+scales 1.4.0, broom 1.0.13, rsample 1.3.2, yardstick 1.5.0, car 3.1.5,
+knitr 1.52.
+
+\subsection*{Apêndice F. Quem fez o
+quê}\label{apuxeandice-f.-quem-fez-o-quuxea}
+\addcontentsline{toc}{subsection}{Apêndice F. Quem fez o quê}
+
+\begin{table}
+
+\caption{\label{tbl-contrib}Contribuição de cada integrante para o
+relatório final.}
+
+\centering{
+
+\small
+
+\begin{tabular}{p{5cm}p{9.5cm}}
+\toprule
+Integrante & Contribuição\\
+\midrule
+Ana Karoline de Alcântara & PREENCHER\\
+Leticia Pusso da Silva & PREENCHER\\
+Marcus Fellipe Santos Silva & PREENCHER\\
+\bottomrule
+\end{tabular}
+
+}
+
+\end{table}%
+
+
+
+
+\end{document}

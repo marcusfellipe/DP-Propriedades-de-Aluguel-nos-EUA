@@ -1,36 +1,40 @@
-gitignore_content = """# Ignorar a pasta inteira de dados (extremamente importante para evitar vazamento e limite de tamanho)
-dados/
-
-# Mas criar uma exceção para permitir o envio de bases zipadas para reprodutibilidade
-!dados/*.zip
-
-# Ignorar arquivos de dados soltos que possam ser criados por engano
-*.csv
+# Dados
+# A base bruta (dados/brutos/rhfspuf2024.csv) precisa ir para o repositório.
+# Os arquivos processados são recriados pelos scripts e ficam de fora.
+dados/processados/*.rds
 *.xlsx
 *.xls
-*.rds
+*.sas7bdat
 *.RData
+*.rda
 
-# Arquivos temporários do R e RStudio/Positron
+# R, RStudio e Positron
 .Rhistory
-.Rproj.user/
-.Ruserdata/
 .Rapp.history
+.RData
+.Ruserdata
+.Rproj.user/
 *.Rout
 *.Rout.save
-*.Rproj
 
-# Pastas de ambiente Python (caso decidam usar Python depois no Positron)
+# Quarto e LaTeX (arquivos intermediários da renderização)
+/.quarto/
+relatorio_files/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python
 .venv/
 env/
 __pycache__/
 
-# Arquivos do sistema operacional (ocultos)
+# Sistema operacional
 .DS_Store
 Thumbs.db
-"""
-
-with open(".gitignore", "w", encoding="utf-8") as f:
-    f.write(gitignore_content)
-
-print("[file-tag: .gitignore]")
